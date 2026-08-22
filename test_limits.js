@@ -54,7 +54,7 @@ const runTests = async () => {
     // --- TEST 6: Single Transaction = ₹5,001 -> Expected = REJECT ---
     console.log('\nTest 6: Single Transaction ₹5,001 (Above Single limit of ₹5,000)');
     const t6 = await validateTransactionLimits(testSender._id, 5001);
-    if (!t6.isValid && t6.error.message.includes('Single transaction limit exceeded')) {
+    if (!t6.isValid && t6.error.message.includes('The maximum amount allowed for a single transaction is ₹5,000.')) {
       console.log(`  PASSED: Correctly rejected with message: "${t6.error.message}"`);
       passedTests++;
     } else {
@@ -64,7 +64,7 @@ const runTests = async () => {
     // --- TEST 7: Transaction = ₹0 -> Expected = REJECT ---
     console.log('\nTest 7: Zero Amount ₹0');
     const t7 = await validateTransactionLimits(testSender._id, 0);
-    if (!t7.isValid) {
+    if (!t7.isValid && t7.error.message === 'Please enter a valid transaction amount.') {
       console.log(`  PASSED: Rejected zero amount: "${t7.error.message}"`);
       passedTests++;
     } else {
@@ -74,7 +74,7 @@ const runTests = async () => {
     // --- TEST 8: Transaction = -₹100 (Negative Amount) -> Expected = REJECT ---
     console.log('\nTest 8: Negative Amount -₹100');
     const t8 = await validateTransactionLimits(testSender._id, -100);
-    if (!t8.isValid) {
+    if (!t8.isValid && t8.error.message === 'Please enter a valid transaction amount.') {
       console.log(`  PASSED: Rejected negative amount: "${t8.error.message}"`);
       passedTests++;
     } else {
@@ -130,7 +130,7 @@ const runTests = async () => {
     // --- TEST 3: Daily Used = ₹9,000, new = ₹1,001 -> Expected = REJECT ---
     console.log('\nTest 3: Daily used ₹9,000, new transfer ₹1,001 (Exceeds Daily Limit of ₹10,000)');
     const t3 = await validateTransactionLimits(testSender._id, 1001);
-    if (!t3.isValid && t3.error.message.includes('Daily transaction limit exceeded')) {
+    if (!t3.isValid && t3.error.message.includes('Daily transaction limit exceeded. Please try again tomorrow.')) {
       console.log(`  PASSED: Correctly rejected: "${t3.error.message}"`);
       passedTests++;
     } else {
@@ -142,7 +142,6 @@ const runTests = async () => {
 
     // --- TEST 4: Monthly Used = ₹49,000, new = ₹1,000 -> Expected = SUCCESS ---
     console.log('\nTest 4: Monthly used ₹49,000, new transfer ₹1,000 (Exact Monthly Quota of ₹50,000)');
-    // Seed past days in current month totaling ₹49,000 (e.g. 10 transactions of ₹4,900 earlier this month)
     const { startOfMonth } = getISTDateRanges();
     const pastDateInCurrentMonth = new Date(startOfMonth.getTime() + 1000 * 60 * 60 * 12); // Day 1 of month
 
@@ -168,7 +167,7 @@ const runTests = async () => {
     // --- TEST 5: Monthly Used = ₹49,000, new = ₹1,001 -> Expected = REJECT ---
     console.log('\nTest 5: Monthly used ₹49,000, new transfer ₹1,001 (Exceeds Monthly Limit of ₹50,000)');
     const t5 = await validateTransactionLimits(testSender._id, 1001);
-    if (!t5.isValid && t5.error.message.includes('Monthly transaction limit exceeded')) {
+    if (!t5.isValid && t5.error.message.includes('Monthly transaction limit exceeded. Please try again next month.')) {
       console.log(`  PASSED: Correctly rejected: "${t5.error.message}"`);
       passedTests++;
     } else {
@@ -177,7 +176,6 @@ const runTests = async () => {
 
     // --- TEST 10: New Calendar Day Reset (IST 00:00) ---
     console.log('\nTest 10: New Calendar Day in IST Starts Daily Limit from ₹0');
-    // Calculate reference date for "Tomorrow" in IST
     const tomorrowRef = new Date(Date.now() + 24 * 60 * 60 * 1000);
     const tomorrowLimits = await getUserTransactionLimits(testSender._id, tomorrowRef);
     if (tomorrowLimits.daily.used === 0 && tomorrowLimits.daily.remaining === 10000) {
@@ -189,7 +187,6 @@ const runTests = async () => {
 
     // --- TEST 11: New Calendar Month Reset (IST 1st of Month) ---
     console.log('\nTest 11: New Calendar Month in IST Starts Monthly Limit from ₹0');
-    // Calculate reference date for "Next Month" in IST
     const nextMonthRef = new Date(Date.now() + 32 * 24 * 60 * 60 * 1000);
     const nextMonthLimits = await getUserTransactionLimits(testSender._id, nextMonthRef);
     if (nextMonthLimits.monthly.used === 0 && nextMonthLimits.monthly.remaining === 50000) {
@@ -231,7 +228,7 @@ const runTests = async () => {
 
     // Third transfer of ₹2,000 (total would be ₹11,000 > ₹10,000)
     const step3 = await validateTransactionLimits(testSender._id, 2000);
-    if (!step3.isValid && step3.error.message.includes('Daily transaction limit exceeded')) {
+    if (!step3.isValid && step3.error.message.includes('Daily transaction limit exceeded.')) {
       console.log('  PASSED: Backend successfully prevented cumulative limit bypass across rapid transactions.');
       passedTests++;
     } else {

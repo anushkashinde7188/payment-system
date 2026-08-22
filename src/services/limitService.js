@@ -89,18 +89,18 @@ const validateTransactionLimits = async (userId, amount, referenceDate = new Dat
       isValid: false,
       error: {
         status: 400,
-        message: 'Amount must be a valid number greater than zero',
+        message: 'Please enter a valid transaction amount.',
       },
     };
   }
 
-  // 1. Single Transaction Limit Check
+  // 1. Single Transaction Limit Check (Max ₹5,000)
   if (numericAmount > LIMITS_CONFIG.SINGLE_TRANSACTION_LIMIT) {
     return {
       isValid: false,
       error: {
         status: 400,
-        message: `Single transaction limit exceeded. Maximum allowed is ₹${LIMITS_CONFIG.SINGLE_TRANSACTION_LIMIT.toLocaleString('en-IN')}`,
+        message: `Transaction failed. The maximum amount allowed for a single transaction is ₹${LIMITS_CONFIG.SINGLE_TRANSACTION_LIMIT.toLocaleString('en-IN')}.`,
         limit: LIMITS_CONFIG.SINGLE_TRANSACTION_LIMIT,
       },
     };
@@ -109,13 +109,13 @@ const validateTransactionLimits = async (userId, amount, referenceDate = new Dat
   // 2. Fetch current usage for Daily and Monthly limits
   const limits = await getUserTransactionLimits(userId, referenceDate);
 
-  // 3. Daily Limit Check
+  // 3. Daily Limit Check (Max ₹10,000 / day)
   if (limits.daily.used + numericAmount > limits.daily.limit) {
     return {
       isValid: false,
       error: {
         status: 400,
-        message: `Daily transaction limit exceeded. You have ₹${limits.daily.remaining.toLocaleString('en-IN')} remaining today.`,
+        message: 'Daily transaction limit exceeded. Please try again tomorrow.',
         limit: limits.daily.limit,
         used: limits.daily.used,
         remaining: limits.daily.remaining,
@@ -123,13 +123,13 @@ const validateTransactionLimits = async (userId, amount, referenceDate = new Dat
     };
   }
 
-  // 4. Monthly Limit Check
+  // 4. Monthly Limit Check (Max ₹50,000 / month)
   if (limits.monthly.used + numericAmount > limits.monthly.limit) {
     return {
       isValid: false,
       error: {
         status: 400,
-        message: `Monthly transaction limit exceeded. You have ₹${limits.monthly.remaining.toLocaleString('en-IN')} remaining this month.`,
+        message: 'Monthly transaction limit exceeded. Please try again next month.',
         limit: limits.monthly.limit,
         used: limits.monthly.used,
         remaining: limits.monthly.remaining,

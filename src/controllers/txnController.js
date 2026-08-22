@@ -58,7 +58,7 @@ const sendMoney = async (req, res) => {
 
     // 4. Verify Account Balance
     if (sender.balance < numericAmount) {
-      return res.status(400).json({ message: 'Insufficient balance' });
+      return res.status(400).json({ success: false, message: 'Insufficient balance.' });
     }
 
     // 5. Transfer Logic

@@ -17,7 +17,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import WalletCard from '../components/WalletCard';
-import TransactionLimitsCard from '../components/TransactionLimitsCard';
 import { getTransactionHistory } from '../services/transactionService';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -115,9 +114,6 @@ const Dashboard = () => {
 
       {/* Main Wallet Card */}
       <WalletCard />
-
-      {/* Daily & Monthly Transaction Limits Control Card */}
-      <TransactionLimitsCard />
 
       {/* Quick Action Tiles */}
       <section className="space-y-3">
