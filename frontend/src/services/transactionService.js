@@ -9,3 +9,8 @@ export const getTransactionHistory = async () => {
   const response = await api.get('/api/transactions/history');
   return response.data;
 };
+
+export const getTransactionLimits = async () => {
+  const response = await api.get('/api/transactions/limits');
+  return response.data;
+};

@@ -1,8 +1,9 @@
 const Transaction = require('../models/Transaction');
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
+const { validateTransactionLimits, getUserTransactionLimits } = require('../services/limitService');
 
-// @desc    Send money via Phone Number OR UPI ID
+// @desc    Send money via Phone Number OR UPI ID with Limit Enforcement
 // @route   POST /api/transactions/send
 // @access  Private
 const sendMoney = async (req, res) => {
@@ -14,13 +15,26 @@ const sendMoney = async (req, res) => {
       return res.status(400).json({ message: 'MPIN is required for transactions' });
     }
     
-    if (amount <= 0) {
+    const numericAmount = Number(amount);
+    if (isNaN(numericAmount) || numericAmount <= 0) {
       return res.status(400).json({ message: 'Amount must be greater than zero' });
+    }
+
+    // 1. Transaction Limit Validations (Single, Daily, Monthly in IST)
+    const limitCheck = await validateTransactionLimits(senderId, numericAmount);
+    if (!limitCheck.isValid) {
+      return res.status(limitCheck.error.status || 400).json({
+        success: false,
+        message: limitCheck.error.message,
+        limit: limitCheck.error.limit,
+        used: limitCheck.error.used,
+        remaining: limitCheck.error.remaining,
+      });
     }
 
     const sender = await User.findById(senderId);
 
-    // Verify MPIN
+    // 2. Verify MPIN
     if (!sender.mpin) {
       return res.status(400).json({ message: 'Please setup your MPIN first' });
     }
@@ -29,7 +43,7 @@ const sendMoney = async (req, res) => {
       return res.status(401).json({ message: 'Incorrect MPIN' });
     }
 
-    // Find the receiver either by Phone or UPI ID
+    // 3. Find the receiver either by Phone or UPI ID
     const receiver = await User.findOne({
       $or: [{ phone: receiverIdentifier }, { upiId: receiverIdentifier }]
     });
@@ -42,36 +56,60 @@ const sendMoney = async (req, res) => {
       return res.status(400).json({ message: 'You cannot send money to yourself' });
     }
 
-    if (sender.balance < amount) {
+    // 4. Verify Account Balance
+    if (sender.balance < numericAmount) {
       return res.status(400).json({ message: 'Insufficient balance' });
     }
 
-    // Transfer Logic
-    sender.balance -= amount;
-    receiver.balance += amount;
+    // 5. Transfer Logic
+    sender.balance -= numericAmount;
+    receiver.balance += numericAmount;
 
     await sender.save();
     await receiver.save();
 
-    // Log the transaction
+    // 6. Log the transaction
     const transaction = await Transaction.create({
       sender: senderId,
       receiver: receiver._id,
       type: 'TRANSFER',
-      amount,
+      amount: numericAmount,
       status: 'SUCCESS',
     });
 
+    // 7. Retrieve updated limits
+    const updatedLimits = await getUserTransactionLimits(senderId);
+
     res.status(201).json({
+      success: true,
       message: 'Money Transfer Successful',
       transaction,
       newBalance: sender.balance,
+      limits: updatedLimits,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
+// @desc    Get user's daily, monthly, and single transaction limits & usage
+// @route   GET /api/transactions/limits
+// @access  Private
+const getUserLimits = async (req, res) => {
+  try {
+    const limits = await getUserTransactionLimits(req.user._id);
+    res.json({
+      success: true,
+      ...limits,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Get user transaction history
+// @route   GET /api/transactions/history
+// @access  Private
 const getTransactionHistory = async (req, res) => {
   try {
     const userId = req.user._id;
@@ -89,4 +127,4 @@ const getTransactionHistory = async (req, res) => {
   }
 };
 
-module.exports = { sendMoney, getTransactionHistory };
+module.exports = { sendMoney, getUserLimits, getTransactionHistory };

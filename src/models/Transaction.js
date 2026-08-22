@@ -36,5 +36,8 @@ const transactionSchema = new mongoose.Schema(
   }
 );
 
+// Index for fast query execution on limit calculations and history
+transactionSchema.index({ sender: 1, type: 1, status: 1, createdAt: 1 });
+
 const Transaction = mongoose.model('Transaction', transactionSchema);
 module.exports = Transaction;
