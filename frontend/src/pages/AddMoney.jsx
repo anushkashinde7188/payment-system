@@ -54,7 +54,7 @@ const AddMoney = () => {
             <span>Add Money to Wallet</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Top-up your PayFlow balance instantly from your linked bank account.
+            Top-up your RupeeGo balance instantly from your linked bank account.
           </p>
         </div>
 

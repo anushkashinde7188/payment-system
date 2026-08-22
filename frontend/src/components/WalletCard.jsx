@@ -31,7 +31,7 @@ const WalletCard = () => {
             <div className="p-2 bg-purple-500/20 rounded-xl border border-purple-500/30">
               <Wallet className="w-5 h-5 text-purple-400" />
             </div>
-            <span className="text-sm font-semibold tracking-wide text-slate-300 uppercase">PayFlow Wallet</span>
+            <span className="text-sm font-semibold tracking-wide text-slate-300 uppercase">RupeeGo Wallet</span>
           </div>
 
           {user?.hasMpinSet ? (

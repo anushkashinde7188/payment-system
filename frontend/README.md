@@ -1,6 +1,6 @@
-# PayFlow - PhonePe Clone React Frontend
+# RupeeGo - Digital Wallet & Payments React Frontend
 
-Full-featured, responsive digital wallet and payments React frontend built for the existing PhonePe MERN backend API.
+Full-featured, responsive digital wallet and payments React frontend built for the RupeeGo MERN backend API.
 
 ## 🚀 Stack
 - **React 18** + **Vite**
@@ -18,7 +18,7 @@ Full-featured, responsive digital wallet and payments React frontend built for t
 - Local MongoDB running on `mongodb://127.0.0.1:27017` (or updated `MONGODB_URI` in root `.env`)
 
 ### 1. Backend Setup & Seed Database
-From the root repository directory (`PhonePE-MERN-BackEnd-master`):
+From the project root directory:
 
 ```bash
 # Install backend dependencies
@@ -38,7 +38,7 @@ npm start
 ---
 
 ### 2. Frontend Setup & Run
-Open a second terminal window in `PhonePE-MERN-BackEnd-master/frontend`:
+Open a second terminal window in `frontend`:
 
 ```bash
 # Navigate to frontend folder

@@ -2,8 +2,8 @@ const swaggerAutogen = require('swagger-autogen')();
 
 const doc = {
   info: {
-    title: 'PhonePe Clone API',
-    description: 'A simple clone backend for PhonePe features (Auth, Send Money, History)',
+    title: 'RupeeGo API',
+    description: 'RupeeGo digital wallet & payments backend API (Auth, Send Money, Wallet, History)',
   },
   host: 'localhost:5000',
   schemes: ['http'],

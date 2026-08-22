@@ -1,7 +1,7 @@
 {
-  "name": "phonepe-backend-clone",
+  "name": "rupeego-backend",
   "version": "1.0.0",
-  "description": "A simple PhonePe backend system with easy code",
+  "description": "RupeeGo secure digital wallet & payments backend system",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

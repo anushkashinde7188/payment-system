@@ -35,7 +35,7 @@ const Navbar = () => {
           </div>
           <div className="flex flex-col">
             <span className="text-xl font-black tracking-tight text-white flex items-center">
-              Pay<span className="text-cyan-400">Flow</span>
+              Rupee<span className="text-cyan-400">Go</span>
             </span>
             <span className="text-[10px] font-semibold text-purple-400 tracking-wider uppercase -mt-1">
               Digital Wallet

@@ -140,11 +140,11 @@ const Profile = () => {
         <div className="space-y-2 text-center sm:text-left">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>PayFlow QR Code</span>
+            <span>RupeeGo QR Code</span>
           </div>
           <h3 className="text-lg font-bold text-white">Accept Money Anytime</h3>
           <p className="text-xs text-slate-400 max-w-sm">
-            Show your QR code to receive payments from any PhonePe or PayFlow user directly into your wallet balance.
+            Show your QR code to receive payments from any RupeeGo user directly into your wallet balance.
           </p>
         </div>
 

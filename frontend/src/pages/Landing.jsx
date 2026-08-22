@@ -17,7 +17,7 @@ const Landing = () => {
             </div>
           </div>
           <span className="text-2xl font-black tracking-tight text-white">
-            Pay<span className="text-cyan-400">Flow</span>
+            Rupee<span className="text-cyan-400">Go</span>
           </span>
         </div>
 
@@ -53,7 +53,7 @@ const Landing = () => {
         <div className="lg:w-1/2 space-y-8 text-center lg:text-left">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
             <Zap className="w-4 h-4 text-cyan-400" />
-            <span>Next-Gen PhonePe Clone Payments</span>
+            <span>Next-Gen RupeeGo Digital Payments</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
@@ -176,7 +176,7 @@ const Landing = () => {
             </div>
             <h3 className="text-lg font-bold text-white">UPI & Phone Transfers</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Send money directly to any PhonePe user using their phone number or custom UPI ID in real-time.
+              Send money directly to any RupeeGo user using their phone number or custom UPI ID in real-time.
             </p>
           </div>
 
@@ -204,7 +204,7 @@ const Landing = () => {
 
       {/* Footer */}
       <footer className="w-full border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 PayFlow Digital Wallet. Powered by Express, Mongoose & React.</p>
+        <p>© 2026 RupeeGo Digital Wallet. Powered by Express, Mongoose & React.</p>
       </footer>
     </div>
   );

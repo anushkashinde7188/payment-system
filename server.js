@@ -46,13 +46,18 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.get('/', (req, res) => {
-  res.send('PhonePe Clone Backend is running...');
+  res.send('RupeeGo Backend is running...');
 });
 
-// App Routes
+// App Routes (RupeeGo endpoints)
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', txnRoutes);
-app.use('/api/wallet', walletRoutes); // Integrated Wallet Routes
+app.use('/api/wallet', walletRoutes);
+
+// Aliases for /api/rupeego/* routes
+app.use('/api/rupeego/auth', authRoutes);
+app.use('/api/rupeego/transactions', txnRoutes);
+app.use('/api/rupeego/wallet', walletRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

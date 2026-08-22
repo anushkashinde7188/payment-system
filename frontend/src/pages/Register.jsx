@@ -25,8 +25,8 @@ const Register = () => {
   };
 
   const generatedUpiPreview = formData.name
-    ? `${formData.name.replace(/\s/g, '').toLowerCase()}XXXX@phonepe`
-    : 'yournameXXXX@phonepe';
+    ? `${formData.name.replace(/\s/g, '').toLowerCase()}XXXX@rupeego`
+    : 'yournameXXXX@rupeego';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -69,7 +69,7 @@ const Register = () => {
           </div>
         </div>
         <span className="text-2xl font-black text-white">
-          Pay<span className="text-cyan-400">Flow</span>
+          Rupee<span className="text-cyan-400">Go</span>
         </span>
       </Link>
 

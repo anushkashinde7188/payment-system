@@ -22,9 +22,9 @@ const registerUser = async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Dynamic UPI Generation (Example: amit954@phonepe)
+    // Dynamic UPI Generation (Example: amit954@rupeego)
     const sanitizedName = name.replace(/\s/g, '').toLowerCase();
-    const upiId = `${sanitizedName}${Math.floor(Math.random() * 10000)}@phonepe`;
+    const upiId = `${sanitizedName}${Math.floor(Math.random() * 10000)}@rupeego`;
 
     const user = await User.create({
       name,

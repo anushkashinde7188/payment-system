@@ -162,13 +162,13 @@ const SendMoney = () => {
                 type="text"
                 value={receiverIdentifier}
                 onChange={(e) => setReceiverIdentifier(e.target.value)}
-                placeholder={mode === 'phone' ? 'e.g. 9876543211' : 'e.g. priya456@phonepe'}
+                placeholder={mode === 'phone' ? 'e.g. 9876543211' : 'e.g. priya456@rupeego'}
                 required
                 className="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all font-mono"
               />
             </div>
             <p className="text-[10px] text-slate-500">
-              Enter registered user's {mode === 'phone' ? 'phone number (10 digits)' : 'UPI ID (e.g. rahul789@phonepe)'}
+              Enter registered user's {mode === 'phone' ? 'phone number (10 digits)' : 'UPI ID (e.g. rahul789@rupeego)'}
             </p>
           </div>
 

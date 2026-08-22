@@ -20,7 +20,7 @@ export default {
           900: '#242b8d',
           950: '#151854',
         },
-        phonepe: {
+        rupeego: {
           purple: '#5f259f',
           deepPurple: '#4a1584',
           lightPurple: '#7b3dbd',

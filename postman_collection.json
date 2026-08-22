@@ -1,8 +1,8 @@
 {
 	"info": {
 		"_postman_id": "761d4a0f-15ba-49c0-9a2f-e8b23c21a4f0",
-		"name": "PhonePe MERN BE System - V2",
-		"description": "API endpoints for expanded PhonePe clone with Wallet, MPIN, UPI ID and Utilities.",
+		"name": "RupeeGo Backend System API",
+		"description": "API endpoints for RupeeGo digital wallet system with Wallet, MPIN, UPI ID and Utilities.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -178,7 +178,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"receiverIdentifier\": \"priya456@phonepe\",\r\n    \"amount\": 500,\r\n    \"mpin\": \"1234\"\r\n}",
+							"raw": "{\r\n    \"receiverIdentifier\": \"priya456@rupeego\",\r\n    \"amount\": 500,\r\n    \"mpin\": \"1234\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"

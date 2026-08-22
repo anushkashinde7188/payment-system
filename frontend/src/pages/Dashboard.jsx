@@ -170,7 +170,7 @@ const Dashboard = () => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-white">Recharge & Bill Payments</h3>
-            <p className="text-[11px] text-slate-400">Instant bill clearance powered by PayFlow wallet</p>
+            <p className="text-[11px] text-slate-400">Instant bill clearance powered by RupeeGo wallet</p>
           </div>
           <Link to="/pay-bills" className="text-xs font-bold text-cyan-400 hover:underline flex items-center">
             <span>View All</span>
